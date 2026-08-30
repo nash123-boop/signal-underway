@@ -30,6 +30,18 @@ Articles live in `src/content/posts/*.md`.
 
 Use `ARTICLE_POLISH_PROMPT.md` when preparing articles with an AI. The build validator enforces publication title case, heading levels, and template-safe Markdown.
 
+### Mobile article workflow
+Use GitHub Issues from your phone:
+
+1. Open this repository in the GitHub mobile app or browser.
+2. Go to **Issues**.
+3. Choose **New issue**.
+4. Select **Submit New Article**.
+5. Paste the article package and upload the cover image.
+6. Submit the issue.
+
+GitHub will create a pull request for review. The article publishes only after the pull request is merged into `main`, which keeps mobile publishing fast but reviewable.
+
 Each post has frontmatter:
 - title
 - deck (one-line hook)

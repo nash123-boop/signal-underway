@@ -1,0 +1,102 @@
+name: Submit New Article
+description: Create a review draft for The National Angle from your phone.
+title: "[Article]: "
+labels: ["article-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form from your phone when an article is ready for review.
+
+        After you submit, GitHub will create a draft change for approval. The site will publish only after the change is approved and merged.
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Use the strongest finished headline. The site will standardize title case.
+      placeholder: "Example: Luxembourg's 40 C Heat Problem: Europe's Richest Country Was Built for Winter"
+    validations:
+      required: true
+
+  - type: textarea
+    id: deck
+    attributes:
+      label: Deck
+      description: One short search-friendly summary, usually one sentence.
+      placeholder: "Why this story matters in one clean sentence."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Choose where this story should live on the site.
+      options:
+        - World
+        - Politics
+        - Business
+        - Technology
+        - Incredible Stories
+    validations:
+      required: true
+
+  - type: input
+    id: publish-date
+    attributes:
+      label: Publish Date
+      description: Optional. Leave blank for today's date.
+      placeholder: "YYYY-MM-DD"
+
+  - type: input
+    id: publish-time
+    attributes:
+      label: Publish Time
+      description: Optional. Leave blank for the current time.
+      placeholder: "HH:mm"
+
+  - type: textarea
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated topics.
+      placeholder: "Luxembourg, Climate Change, Infrastructure"
+
+  - type: textarea
+    id: cover-image
+    attributes:
+      label: Cover Image
+      description: Paste or upload the image here. GitHub will insert a link like ![image](https://...).
+      placeholder: "Paste or upload one image."
+    validations:
+      required: true
+
+  - type: textarea
+    id: article-body
+    attributes:
+      label: Article Body
+      description: Paste the final article body only. Keep it under 3 minutes, about 660 words maximum.
+      placeholder: "Paste the article here. Do not include the title again."
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Optional. One source per line using Title | URL.
+      placeholder: |
+        MeteoLux weather warnings | https://www.meteolux.lu/en/weather/warnings/
+        European Environment Agency: Extreme heat and health | https://www.eea.europa.eu/
+
+  - type: dropdown
+    id: featured
+    attributes:
+      label: Feature on Homepage
+      description: Choose Yes only when this should become the main lead story.
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true

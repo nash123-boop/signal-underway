@@ -11,7 +11,8 @@
     "check:links": "node ./scripts/check-links.mjs",
     "check:design": "node ./scripts/check-design.mjs",
     "check": "npm run lint && npm run check:links && npm run check:design && astro build",
-    "new:post": "node ./scripts/new-post.mjs"
+    "new:post": "node ./scripts/new-post.mjs",
+    "article:from-issue": "node ./scripts/create-article-pr-from-issue.mjs"
   },
   "dependencies": {
     "astro": "^4.16.0"

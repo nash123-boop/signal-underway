@@ -1,0 +1,54 @@
+name: Article Submission
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  create-review-draft:
+    if: contains(github.event.issue.labels.*.name, 'article-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm install
+
+      - name: Create article files
+        run: node scripts/create-article-pr-from-issue.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ISSUE_NUMBER: ${{ github.event.issue.number }}
+
+      - run: npm run lint
+
+      - name: Open review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$ARTICLE_BRANCH"
+          git add src/content/posts public/posts
+          git commit -m "Add article draft from issue #${{ github.event.issue.number }}"
+          git push --set-upstream origin "$ARTICLE_BRANCH"
+          gh pr create \
+            --title "Review article: $ARTICLE_TITLE" \
+            --body "Mobile article submission from #${{ github.event.issue.number }}.\n\nReview the article, image, category, and sources before merging. Cloudflare will publish after merge." \
+            --base main \
+            --head "$ARTICLE_BRANCH"
+
+      - name: Comment with next step
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue comment "${{ github.event.issue.number }}" --body "Your article draft was created as a pull request. Review it from your phone, then merge it when ready to publish."
