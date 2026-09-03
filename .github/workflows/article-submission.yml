@@ -11,7 +11,10 @@ permissions:
 
 jobs:
   create-review-draft:
-    if: contains(github.event.issue.labels.*.name, 'article-submission')
+    if: >-
+      github.event.issue.author_association == 'OWNER' &&
+      (contains(github.event.issue.labels.*.name, 'article-submission') ||
+      contains(github.event.issue.body, '### Article Body'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +22,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - run: npm install
 
