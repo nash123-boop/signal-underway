@@ -6,7 +6,7 @@ publishDate: "2026-09-05"
 publishTime: "13:33"
 author: "The National Angle Desk"
 tags: ["Africa", "United Nations", "Equal Earth", "Mercator Projection", "Geopolitics"]
-cover: "/posts/africa-true-size-polished.webp"
+cover: "/posts/africa-true-size-polished-neutral.webp"
 sources:
   - title: "BBC News: UN votes to adopt new world map to reflect Africa's true size"
     url: "https://www.bbc.com/news/articles/ce30vp55dnlo"
