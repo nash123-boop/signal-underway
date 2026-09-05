@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { categoryBanner } from "../../lib/covers";
+import { categoryBanner, coverFor } from "../../lib/covers";
 import { sortPostsNewest } from "../../lib/posts";
 import { categoryLabel } from "../../lib/categories";
 
@@ -111,14 +111,19 @@ const jsonLd = {
 
     <section class="readnext">
       <h2>Read next</h2>
-      {others.map((entry) => (
-        <a class="storyCard relatedCard" href={`/p/${entry.slug}`}>
-          <div class="storyCardText">
-            <div class="meta"><span class="badge">{categoryLabel(entry.data.category)}</span><span>{entry.data.publishDate}</span></div>
-            <h3>{entry.data.title}</h3><p>{entry.data.deck}</p>
-          </div>
-        </a>
-      ))}
+      <div class="storyList">
+        {others.map((entry) => (
+          <a class="storyCard relatedCard" href={`/p/${entry.slug}`}>
+            <div class="storyCardText">
+              <div class="meta"><span class="badge">{categoryLabel(entry.data.category)}</span><span>{entry.data.publishDate}</span></div>
+              <h3>{entry.data.title}</h3>
+            </div>
+            <div class="relatedCardMedia">
+              <img src={coverFor(entry)} alt={`Article image for ${entry.data.title}`} loading="lazy" />
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
   </article>
 
