@@ -13,7 +13,7 @@ export function isPublicationTitleCase(text) {
     const word = cleanWord(rawWord);
     if (!word || /^\d/.test(word) || /^[A-Z0-9.]+$/.test(word)) return true;
     const lower = word.toLowerCase();
-    const startsNewSegment = index > 0 && /^(?:-|—|–|:)$/.test(words[index - 1]);
+    const startsNewSegment = index > 0 && (words[index - 1].endsWith(":") || /^(?:-|—|–)$/.test(words[index - 1]));
     if (minorWords.has(lower) && index > 0 && index < words.length - 1 && !startsNewSegment) return word === lower;
     const firstLetter = word.match(/[A-Za-z]/)?.[0];
     return !firstLetter || firstLetter === firstLetter.toUpperCase();
@@ -28,7 +28,7 @@ export function toPublicationTitleCase(text) {
     const [, prefix, word, suffix] = match;
     if (!word || /^\d/.test(word) || /^[A-Z0-9.]+$/.test(word)) return rawWord;
     const lower = word.toLowerCase();
-    const startsNewSegment = index > 0 && /^(?:-|—|–|:)$/.test(words[index - 1]);
+    const startsNewSegment = index > 0 && (words[index - 1].endsWith(":") || /^(?:-|—|–)$/.test(words[index - 1]));
     if (minorWords.has(lower) && index > 0 && index < words.length - 1 && !startsNewSegment) return `${prefix}${lower}${suffix}`;
     return `${prefix}${word.charAt(0).toUpperCase()}${word.slice(1)}${suffix}`;
   }).join(" ");
