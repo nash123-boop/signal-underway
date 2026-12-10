@@ -699,9 +699,10 @@ img{ max-width:100%; }
 }
 
 @media (max-width:560px){
-  .headerInner{ grid-template-columns:max-content minmax(0,1fr); gap:8px 12px; padding:10px 15px 0; }
-  .brand{ grid-column:1; min-width:0; }
-  .search{ grid-column:2; align-self:center; width:100%; min-width:0; margin-top:0; padding:6px 8px; }
+  .headerInner{ grid-template-columns:minmax(0,1fr); gap:8px; padding:12px 15px 0; }
+  .brand{ grid-column:1; justify-self:center; justify-content:center; min-width:0; max-width:100%; text-align:center; }
+  .brandName{ overflow-wrap:anywhere; }
+  .search{ grid-column:1; align-self:center; width:100%; min-width:0; margin-top:0; padding:6px 8px; }
   .search input{ min-width:0; font-size:12px; }
   .nav{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 6px; overflow:visible; scroll-snap-type:none; }
   .nav a{ justify-content:center; padding-inline:4px; white-space:normal; text-align:center; }
