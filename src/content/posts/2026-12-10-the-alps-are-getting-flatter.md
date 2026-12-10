@@ -16,6 +16,7 @@ sources:
   - title: "DB InfraGO: Preliminary Planning for the Northern Brenner Approach"
     url: "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Brenner-Nordzulauf-DB-InfraGO-hat-alle-Voraussetzungen-fuer-Parlamentarische-Befassung-geschaffen--13963328"
 featured: false
+cover: "/covers/brenner-base-tunnel.webp"
 ---
 
 A freight train crossing the Brenner Pass today climbs to roughly 1,370 metres before descending on the other side. The mountain railway has been making that climb since 1867. Its replacement will cross the same border without going anywhere near the top of the pass.
