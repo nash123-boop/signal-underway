@@ -89,6 +89,8 @@ const jsonLd = {
       <img id="postHero" src={heroImage} data-srcs={JSON.stringify(candidates)} alt={`Lead image for ${post.data.title}`} loading="eager" />
     </div>
 
+    {post.data.coverCaption && <p class="meta coverCaption">{post.data.coverCaption}</p>}
+
     <div class="meta articleMeta">
       <span>{post.data.author}</span><span class="dot">&bull;</span>
       <time datetime={post.data.publishDate}>{post.data.publishDate}</time><span class="dot">&bull;</span>
