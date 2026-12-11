@@ -20,7 +20,13 @@ const post = posts.find((entry) => entry.id === id);
 if (!post) return Astro.redirect("/");
 
 const { Content } = await post.render();
+const normalizeTag = (tag: string) => tag.trim().toLowerCase();
+const tags = new Set(post.data.tags.map(normalizeTag));
+const relatedness = (entry: typeof post) =>
+  3 * new Set(entry.data.tags.map(normalizeTag).filter((tag) => tags.has(tag))).size
+  + Number(entry.data.category === post.data.category);
 const others = sortPostsNewest(posts.filter((entry) => entry.id !== post.id))
+  .sort((a, b) => relatedness(b) - relatedness(a))
   .slice(0, 3);
 
 const explicitCover = String(post.data.cover || "").trim();
@@ -110,6 +116,17 @@ const jsonLd = {
         <ol>{post.data.sources.map((source) => <li><a href={source.url} rel="noopener noreferrer">{source.title}</a></li>)}</ol>
       </section>
     )}
+
+    <aside class="readerPanel articleReaderPanel" aria-label="Follow The National Angle">
+      <div>
+        <h2>Follow The National Angle</h2>
+        <p>Get new three-minute reads in your feed reader.</p>
+      </div>
+      <div class="readerPanelLinks">
+        <a href="/follow">Follow new stories</a>
+        {tags.has("geography") && <a href="/geography">More geography stories</a>}
+      </div>
+    </aside>
 
     <section class="readnext">
       <h2>Read next</h2>
