@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const site = Astro.site ?? new URL("https://thenationalangle.com");
+const feed = new URL("/rss.xml", site).toString();
+---
+
+<BaseLayout title="Follow The National Angle" description="Follow new articles from The National Angle in your RSS reader. No account or email address required.">
+  <article class="infoPage followInfo">
+    <h1>Follow The National Angle</h1>
+    <p>Get new stories in your feed reader as they’re published.</p>
+    <h2>Follow With RSS</h2>
+    <p>Copy the address below, then paste it into the “Add feed” field in your RSS reader. RSS brings new articles to you without an email signup.</p>
+    <div class="feedCopy">
+      <label class="srOnly" for="feedAddress">RSS feed address</label>
+      <input id="feedAddress" type="url" readonly value={feed} />
+      <button class="shareButton" id="copyFeed" type="button" hidden>Copy feed address</button>
+    </div>
+    <p id="feedStatus" role="status"></p>
+    <p><a href="/rss.xml">Open the RSS feed</a> · <a href="/geography">Explore geography stories</a></p>
+  </article>
+  <script>
+    const button = document.querySelector<HTMLButtonElement>("#copyFeed");
+    const address = document.querySelector<HTMLInputElement>("#feedAddress");
+    const status = document.querySelector<HTMLElement>("#feedStatus");
+
+    if (button && address && status) {
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(address.value);
+          status.textContent = "Feed address copied.";
+        } catch {
+          address.focus();
+          address.select();
+          status.textContent = "Feed address selected. Copy it to add it to your reader.";
+        }
+      });
+    }
+  </script>
+</BaseLayout>

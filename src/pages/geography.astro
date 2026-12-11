@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { coverFor } from "../lib/covers";
+import { sortPostsNewest } from "../lib/posts";
+
+const mapTags = new Set(["geography", "borders", "mercator projection"]);
+const posts = sortPostsNewest(await getCollection("posts"))
+  .filter((post) => post.data.tags.some((tag) => mapTags.has(tag.trim().toLowerCase())));
+---
+
+<BaseLayout
+  title="Geography: Borders, Rivers and Maps - The National Angle"
+  description="Discover why some rivers belong to two countries, why borders move and how maps change what we see."
+>
+  <section class="publicationPage">
+    <h1>Geography</h1>
+    <p class="pageDeck">Borders, rivers and maps that make you look twice.</p>
+    <div class="storyList">
+      {posts.map((post) => (
+        <a class="storyCard" href={`/p/${post.slug}`}>
+          <div class="storyCardText">
+            <h2>{post.data.title}</h2>
+            <p>{post.data.deck}</p>
+          </div>
+          <div class="storyThumb"><img src={coverFor(post)} alt="" loading="lazy" /></div>
+        </a>
+      ))}
+    </div>
+    <aside class="readerPanel" aria-label="Follow geography stories">
+      <div><h2>Keep Exploring</h2><p>Follow new stories as they’re published.</p></div>
+      <div class="readerPanelLinks"><a href="/follow">Follow new stories</a></div>
+    </aside>
+  </section>
+</BaseLayout>
