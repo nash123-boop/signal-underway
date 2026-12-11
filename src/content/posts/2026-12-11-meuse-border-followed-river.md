@@ -7,7 +7,6 @@ publishTime: "10:16"
 author: "The National Angle Desk"
 tags: ["Geography", "Borders", "Meuse", "Belgium", "Netherlands"]
 cover: "/covers/meuse-border-followed-river.webp"
-coverCaption: "AI-generated editorial illustration."
 sources:
   - title: "Belgium and the Netherlands: 2016 Border Treaty and Joint Declaration"
     url: "https://zoek.officielebekendmakingen.nl/trb-2016-196.html"
