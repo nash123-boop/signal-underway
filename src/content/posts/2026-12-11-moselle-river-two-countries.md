@@ -25,6 +25,10 @@ It’s tempting to say halfway. But here the Moselle itself is both Luxembourgis
 
 Look up this stretch of the border in Luxembourg’s official mapping data and there’s something to colour in: a ribbon of shared territory. Follow the Moselle along the frontier and that ribbon bends with the river, widening and narrowing with its banks. The [cadastre](https://act.public.lu/fr/parcelles-residences/mensuration-officielle/limites-etat.html) traces the arrangement back to the settlement after the Congress of Vienna. In 1815, Prussia was awarded land east of the border rivers, with some exceptions. An 1816 treaty defined the frontier, and a new treaty signed in 1984 set out the modern boundary. Where the Moselle, Sûre and Our form the frontier, the countries share stretches of river. The technical word for it is *condominium*.
 
+[![Map of the Moselle showing the ferry from Luxembourg to Germany crossing shared territory between the two banks.](/maps/moselle-shared-territory.webp)](/maps/moselle-shared-territory.webp)
+
+*The dotted line shows the ferry crossing; the teal area is jointly sovereign territory.* [Open full-size map](/maps/moselle-shared-territory.webp). Boundary: [Luxembourg Geoportal](https://data.public.lu/en/datasets/inspire-annex-i-theme-administrative-units-condominium-2/). Ferry and basemap: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
 The distinction can feel invisible on a ferry deck. It was harder to ignore when a sightseeing company bought a boat.
 
 ## Who Taxes a Ticket in Shared Water?
