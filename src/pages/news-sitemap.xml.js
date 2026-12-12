@@ -17,24 +17,17 @@ function publishedAt(post) {
   return new Date(`${post.data.publishDate}T${post.data.publishTime ?? "00:00"}:00Z`);
 }
 
-function dateOnly(value) {
-  return value.toISOString().slice(0, 10);
-}
-
-function recentDate(post) {
-  return post.data.updatedDate && post.data.updatedDate > post.data.publishDate
-    ? post.data.updatedDate
-    : post.data.publishDate;
-}
-
 export async function GET({ site }) {
   const base = site ?? new URL("https://thenationalangle.com");
-  const now = new Date();
-  const cutoff = dateOnly(new Date(now.getTime() - TWO_DAYS_MS));
+  const now = Date.now();
+  const cutoff = now - TWO_DAYS_MS;
+  // Google News uses the original publication time. Corrections do not reset it.
   const posts = (await getCollection("posts"))
-    .filter((post) => recentDate(post) >= cutoff)
-    .sort((a, b) => publishedAt(b).getTime() - publishedAt(a).getTime())
-    .slice(0, 1000);
+    .map((post) => ({ post, timestamp: publishedAt(post).getTime() }))
+    .filter(({ timestamp }) => timestamp >= cutoff && timestamp <= now)
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, 1000)
+    .map(({ post }) => post);
 
   const urls = posts
     .map((post) => {
