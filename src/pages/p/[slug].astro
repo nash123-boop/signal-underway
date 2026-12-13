@@ -78,7 +78,10 @@ const jsonLd = {
 <BaseLayout
   title={`${post.data.title} - The National Angle`}
   description={post.data.deck}
-  ogImage={heroImage}
+  ogImage={post.data.shareImage?.path ?? heroImage}
+  ogImageAlt={post.data.shareImage?.alt}
+  ogImageWidth={post.data.shareImage?.width}
+  ogImageHeight={post.data.shareImage?.height}
   canonical={url}
   ogType="article"
 >

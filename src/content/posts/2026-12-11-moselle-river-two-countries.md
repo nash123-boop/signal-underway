@@ -7,6 +7,11 @@ publishTime: "07:00"
 author: "The National Angle Desk"
 tags: ["Geography", "Borders", "Moselle", "Luxembourg", "Germany"]
 cover: "/covers/moselle-river-two-countries.webp"
+shareImage:
+  path: "/share/moselle-ferry.jpg"
+  alt: "Map of the Moselle ferry from Wasserbillig in Luxembourg to Oberbillig in Germany, showing the shared river between the landings."
+  width: 1200
+  height: 630
 sources:
   - title: "Luxembourg Ministry of Mobility: Ferry on the Moselle"
     url: "https://transports.public.lu/en/se-deplacer/voyages-fluviaux/bateau-navette-moselle.html"

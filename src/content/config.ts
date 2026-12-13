@@ -8,6 +8,12 @@ const posts = defineCollection({
     category: z.enum(["World", "Politics", "Business", "Technology", "Culture"]),
     cover: z.string().optional(),
     coverCaption: z.string().optional(),
+    shareImage: z.object({
+      path: z.string().regex(/^\/share\/[a-z0-9-]+\.jpg$/),
+      alt: z.string().min(1),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    }).optional(),
     publishDate: z.string(), // YYYY-MM-DD
     publishTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(), // HH:mm
     updatedDate: z.string().optional(),
