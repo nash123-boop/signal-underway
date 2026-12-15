@@ -7,7 +7,7 @@ publishTime: "21:28"
 author: "The National Angle Desk"
 tags: ["Warren Buffett","Berkshire Hathaway","Inheritance","Philanthropy"]
 featured: false
-cover: "/covers/warren-buffett-will-framed-cover.webp"
+cover: "/covers/warren-buffett-will-cover.webp"
 sources:
   - title: "Associated Press: Who receives what under Buffett’s will"
     url: "https://apnews.com/article/5d71aa2f48b47100e920600e673c1eae"
@@ -17,8 +17,6 @@ sources:
     url: "https://www.berkshirehathaway.com/news/nov2524.pdf"
   - title: "Berkshire Hathaway: July 2026 share-distribution timetable"
     url: "https://www.berkshirehathaway.com/news/jul1426.pdf"
-  - title: "Framed portrait: U.S. International Trade Administration, via Wikimedia Commons"
-    url: "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg"
 ---
 
 In almost every other dynasty on Earth, a child loses a parent and inherits the keys to the kingdom—the freedom, the leverage, and the generational power to shape the future on their own terms. Warren Buffett’s will stripped that destiny away from his children before they ever had a chance to hold it.
