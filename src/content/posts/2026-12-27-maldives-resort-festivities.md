@@ -27,7 +27,7 @@ sources:
   - title: "Cover License: CC BY-SA 4.0"
     url: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
-A tourist spending the Christmas holidays in a Maldivian resort might have booked a festive dinner, decorations and a New Year's Eve party long before boarding the plane. Five days before Christmas, a government notice threw the legal status of such celebrations into doubt.
+A tourist spending the Christmas holidays in a Maldivian resort might have booked a festive dinner, decorations and a New Year's Eve party long before boarding the plane. On December 21, a government notice threw the legal status of such celebrations into doubt.
 
 On December 26, the Maldives' tourism ministry told resorts that their festive programmes could continue unchanged. An earlier circular issued by the religious affairs ministry had prompted international criticism over restrictions on Christmas celebrations.
 
