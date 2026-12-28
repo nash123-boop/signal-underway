@@ -17,9 +17,9 @@ function walk(directory) {
 function routeExists(route) {
   if (route === "/") return true;
   if (knownGeneratedRoutes.has(route)) return true;
-  if (knownDynamicRoutes.has(route)) return true;
   if (route.includes("${")) return true;
   const clean = route.split(/[?#]/)[0].replace(/\/$/, "");
+  if (knownDynamicRoutes.has(clean)) return true;
   const pagePath = path.join(sourceRoot, "pages", clean.slice(1));
   return [
     `${pagePath}.astro`,

@@ -31,7 +31,7 @@ export async function GET({ site }) {
 
   const urls = posts
     .map((post) => {
-      const loc = new URL(`/p/${post.slug}`, base).toString();
+      const loc = new URL(`/p/${post.slug}/`, base).toString();
       const publicationDate = post.data.publishTime
         ? `${post.data.publishDate}T${post.data.publishTime}:00Z`
         : post.data.publishDate;

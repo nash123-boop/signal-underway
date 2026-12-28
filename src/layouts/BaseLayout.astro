@@ -39,7 +39,7 @@ const siteJsonLd = {
       publisher: { "@id": new URL("/#organization", site).toString() },
       potentialAction: {
         "@type": "SearchAction",
-        target: `${new URL("/search", site).toString()}?q={search_term_string}`,
+        target: `${new URL("/search/", site).toString()}?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },
@@ -92,7 +92,7 @@ const siteJsonLd = {
           </div>
         </a>
 
-        <form class="search" action="/search" method="get">
+        <form class="search" action="/search/" method="get">
           <label class="srOnly" for="q">Search articles</label>
           <input id="q" name="q" type="search" placeholder="Search articles..." />
           <kbd class="kbd" aria-hidden="true">/</kbd>
@@ -100,11 +100,11 @@ const siteJsonLd = {
 
         <nav class="nav" aria-label="Primary">
           <a class={currentNav === "Main" ? "active" : ""} href="/">Main</a>
-          <a class={currentNav === "World" ? "active" : ""} href="/c/world">World</a>
-          <a class={currentNav === "Politics" ? "active" : ""} href="/c/politics">Politics</a>
-          <a class={currentNav === "Business" ? "active" : ""} href="/c/business">Business</a>
-          <a class={currentNav === "Technology" ? "active" : ""} href="/c/technology">Technology</a>
-          <a class={currentNav === "Culture" ? "active" : ""} href="/c/culture">Incredible Stories</a>
+          <a class={currentNav === "World" ? "active" : ""} href="/c/world/">World</a>
+          <a class={currentNav === "Politics" ? "active" : ""} href="/c/politics/">Politics</a>
+          <a class={currentNav === "Business" ? "active" : ""} href="/c/business/">Business</a>
+          <a class={currentNav === "Technology" ? "active" : ""} href="/c/technology/">Technology</a>
+          <a class={currentNav === "Culture" ? "active" : ""} href="/c/culture/">Incredible Stories</a>
         </nav>
       </div>
     </header>
@@ -115,11 +115,11 @@ const siteJsonLd = {
       <div class="container footerInner">
         <div>&copy; {year} The National Angle</div>
         <div class="footerLinks">
-          <a href="/about">About</a>
-          <a href="/contact">Contact</a>
-          <a href="/method">Method</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/follow">Follow</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/method/">Method</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/follow/">Follow</a>
           <a href="/rss.xml">RSS</a>
         </div>
       </div>
