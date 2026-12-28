@@ -7,12 +7,14 @@ export async function GET({ site }) {
 
   const items = posts
     .map((p) => {
-      const link = new URL(`/p/${p.slug}`, site).toString();
+      // Keep historical RSS item IDs stable while linking to the canonical destination.
+      const guid = new URL(`/p/${p.slug}`, site).toString();
+      const link = new URL(`/p/${p.slug}/`, site).toString();
       return `
       <item>
         <title><![CDATA[${p.data.title}]]></title>
         <link>${link}</link>
-        <guid>${link}</guid>
+        <guid>${guid}</guid>
         <pubDate>${new Date(p.data.publishDate).toUTCString()}</pubDate>
         <description><![CDATA[${p.data.deck}]]></description>
       </item>

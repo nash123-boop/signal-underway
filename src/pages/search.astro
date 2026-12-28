@@ -37,7 +37,7 @@ const posts = sortPostsNewest(await getCollection("posts"))
     if (summaryNode) summaryNode.textContent = query ? `${hits.length} result${hits.length === 1 ? "" : "s"} for "${query}"` : "Enter a topic, category, or phrase in the search bar.";
     if (resultsNode && query) {
       resultsNode.innerHTML = hits.length ? hits.map((post) => `
-        <a class="storyCard" href="/p/${post.slug}">
+        <a class="storyCard" href="/p/${post.slug}/">
           <div class="storyCardText">
             <div class="meta"><span class="badge">${post.category}</span><span>${post.publishDate}</span></div>
             <h3>${post.title}</h3><p>${post.deck}</p>
