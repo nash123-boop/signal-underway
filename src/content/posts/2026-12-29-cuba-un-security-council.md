@@ -3,7 +3,7 @@ title: "The US Struck Cuba. Can the United Nations Actually Stop It?"
 deck: "Cuba has appealed to the United Nations, exposing the limits of an institution built around the consent of powerful countries."
 category: "Politics"
 publishDate: "2026-12-29"
-publishTime: "07:52"
+publishTime: "06:55"
 author: "The National Angle Desk"
 tags: ["World", "Cuba", "United States", "United Nations", "International Law"]
 featured: false
