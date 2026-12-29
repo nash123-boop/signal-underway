@@ -3,7 +3,7 @@ title: "The Belgian Cycle Path That Separates Five Pieces of Germany"
 deck: "A former railway through the Eifel became an international border, leaving five pockets of Germany separated from the rest of the country."
 category: "World"
 publishDate: "2026-12-29"
-publishTime: "07:52"
+publishTime: "06:55"
 author: "The National Angle Desk"
 tags: ["Geography", "Belgium", "Germany", "Luxembourg", "Borders"]
 featured: false
