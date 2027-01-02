@@ -11,8 +11,19 @@ export function belongsToSection(
   section: string,
 ): boolean {
   const normalizedSection = section.trim().toLowerCase();
-  return post.data.category.toLowerCase() === normalizedSection
-    || post.data.tags.some((tag) => tag.trim().toLowerCase() === normalizedSection);
+  const category = post.data.category.toLowerCase();
+  const tags = new Set(post.data.tags.map((tag) => tag.trim().toLowerCase()));
+  const exact = category === normalizedSection || tags.has(normalizedSection);
+  // Preserve all legacy archive membership. New editorial sections surface
+  // relevant historic stories without touching their original metadata.
+  const geography = category === "geography" || ["geography", "borders", "mercator projection"].some((tag) => tags.has(tag));
+  if (normalizedSection === "geography") return geography;
+  if (normalizedSection === "world-affairs") return exact || (!geography && ["world", "politics"].includes(category));
+  if (normalizedSection === "money") return exact || (!geography && ["business", "technology"].includes(category));
+  if (normalizedSection === "entertainment") return exact || ["film", "television", "gaming", "film theory"].some((tag) => tags.has(tag));
+  if (normalizedSection === "celebrity") return exact || tags.has("warren buffett");
+  if (normalizedSection === "science") return exact || ["earth science", "geology", "ecology", "astronomy", "archaeology", "space science"].some((tag) => tags.has(tag));
+  return exact;
 }
 
 export function selectLeadPost<T extends { data: { featured?: boolean } }>(posts: T[]): T | undefined {

@@ -1,16 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { categories, categoryLabel } from "../../lib/categories";
+import { categoryRoutes, categoryLabel } from "../../lib/categories";
 import { coverFor } from "../../lib/covers";
 import { belongsToSection, selectLeadPost, sortPostsNewest } from "../../lib/posts";
 
 export async function getStaticPaths() {
-  return categories.map((category) => ({ params: { category: category.toLowerCase() } }));
+  return categoryRoutes.map((category) => ({ params: { category: category.toLowerCase() } }));
 }
 
 const cat = (Astro.params.category ?? "").toLowerCase();
-const canonicalCat = categories.find((category) => category.toLowerCase() === cat);
+const canonicalCat = categoryRoutes.find((category) => category.toLowerCase() === cat);
 if (!canonicalCat) return Astro.redirect("/");
 const posts = sortPostsNewest((await getCollection("posts")).filter((post) => belongsToSection(post, canonicalCat)));
 const lead = selectLeadPost(posts);
@@ -24,13 +24,18 @@ const sectionTopics: Record<string, string[]> = {
   Business: ["Markets", "Companies", "Economy", "Money"],
   Technology: ["Artificial Intelligence", "Energy", "Science", "Infrastructure"],
   Culture: ["Ideas", "Media", "Sport", "History"],
+  "World-Affairs": ["Europe", "Asia", "Diplomacy", "Security"],
+  Money: ["Economy", "Companies", "Technology", "Artificial Intelligence"],
+  Entertainment: ["Film", "Television", "Gaming", "Film Theory"],
+  Celebrity: ["Celebrity", "Relationships", "Sport", "Entertainment"],
+  Science: ["Space", "Nature", "Archaeology", "Discoveries"],
 };
 const topics = sectionTopics[canonicalCat] ?? [];
 const displayCategory = categoryLabel(canonicalCat);
 const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split(/\s+/).filter(Boolean).length / 220));
 ---
 
-<BaseLayout title={`${displayCategory} - The National Angle`} currentNav={canonicalCat}>
+<BaseLayout title={`${displayCategory} - The National Angle`} currentNav={canonicalCat} noIndex={!lead}>
   <div class="publicationPage sectionPage">
     <header class="sectionMasthead">
       <h1>{displayCategory}</h1>

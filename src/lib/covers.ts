@@ -10,6 +10,12 @@ const CATEGORY_MAP: Record<string, string> = {
   business: "/covers/business.webp",
   technology: "/covers/technology.webp",
   culture: "/covers/culture.webp",
+  "world-affairs": "/covers/world.webp",
+  money: "/covers/business.webp",
+  geography: "/covers/world.webp",
+  entertainment: "/covers/culture.webp",
+  celebrity: "/covers/culture.webp",
+  science: "/covers/technology.webp",
   default: "/covers/default.webp",
 };
 
