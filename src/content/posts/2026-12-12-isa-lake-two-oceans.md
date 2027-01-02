@@ -1,6 +1,6 @@
 ---
 title: "The Yellowstone Lake That Drains to Two Oceans"
-deck: "At a small lake astride the Continental Divide, the east side can send water west to the Pacific."
+deck: "At Isa Lake in Yellowstone, Wyoming, the east outlet can send snowmelt to the Pacific and the west outlet to the Atlantic."
 category: "World"
 publishDate: "2026-12-12"
 publishTime: "06:08"
