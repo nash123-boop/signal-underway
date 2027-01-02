@@ -9,13 +9,15 @@ const posts = sortPostsNewest(await getCollection("posts"));
 const hero = posts[0];
 const secondary = posts[1];
 const headlineRail = posts.slice(2, 5);
-const latest = posts.slice(5, 11);
+// The lead features the newest five; the continuous feed includes every older story.
+const latest = posts.slice(5);
 
+const articleDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split(/\s+/).filter(Boolean).length / 220));
 ---
 
 <BaseLayout title="The National Angle" currentNav="Main">
-  <div class="publicationPage homePage">
+  <div class="publicationPage homePage" id="top">
     {hero && (
       <section class="frontPageLead" aria-label="Top stories">
         <div class="frontPageRail">
@@ -61,7 +63,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
     <aside class="readerPanel" aria-label="Explore and follow The National Angle">
       <div>
         <h2>Look Closer at the Map</h2>
-        <p>Three-minute stories about borders, unlikely places and the maps that explain them.</p>
+        <p>Stories about borders, unlikely places and the maps that explain them.</p>
       </div>
       <div class="readerPanelLinks">
         <a href="/geography/">Explore geography</a>
@@ -69,19 +71,25 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
       </div>
     </aside>
 
-    <section class="storyFeed">
-      <div class="sectionHeading"><h2>More Stories</h2></div>
+    <section class="storyFeed" aria-labelledby="more-stories">
+      <div class="sectionHeading"><h2 id="more-stories">More Stories</h2></div>
       <div class="storyList">
         {latest.map((post) => (
           <a class="storyCard" href={`/p/${post.slug}/`}>
             <div class="storyCardText">
-              <div class="meta"><span class="storyLabel">{categoryLabel(post.data.category)}</span><span class="dot">&bull;</span><span>{readingMinutes(post.body)} min read</span></div>
+              <div class="meta"><span class="storyLabel">{categoryLabel(post.data.category)}</span><span class="dot">&bull;</span><span>{readingMinutes(post.body)} min read</span><span class="dot">&bull;</span><time datetime={post.data.publishDate}>{articleDate.format(new Date(post.data.publishDate + "T00:00:00Z"))}</time></div>
               <h3>{post.data.title}</h3><p>{post.data.deck}</p>
             </div>
-            <div class="storyThumb"><img src={coverFor(post)} alt="" loading="lazy" onerror="this.onerror=null;this.src='/covers/default.webp';" /></div>
+            <div class="storyThumb"><img src={coverFor(post)} alt="" loading="lazy" decoding="async" width="1440" height="810" onerror="this.onerror=null;this.src='/covers/default.webp';" /></div>
           </a>
         ))}
       </div>
+      {latest.length > 0 && (
+        <div class="feedEnd">
+          <p>You've reached the first stories in our archive.</p>
+          <a href="#top">Back to the latest stories ↑</a>
+        </div>
+      )}
     </section>
   </div>
 </BaseLayout>

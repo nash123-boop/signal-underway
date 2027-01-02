@@ -619,8 +619,8 @@ img{ max-width:100%; }
   .leadStoryMedia{ min-height:430px; }
 
   .storyFeed{ padding-top:24px; }
-  .homePage .storyList{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .homePage .storyCard{ display:flex; flex-direction:column; gap:10px; min-width:0; padding:18px; border-width:0 1px 0 0; border-radius:0; }
+  .homePage .storyList{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); }
+  .homePage .storyCard{ display:flex; flex-direction:column; gap:10px; min-width:0; padding:18px; border-width:0 1px 1px 0; border-radius:0; }
   .homePage .storyCard:nth-child(3n){ border-right:0; }
   .homePage .storyThumb{ order:-1; width:100%; height:auto; aspect-ratio:16/9; }
   .homePage .storyThumb,.homePage .storyThumb img{ border-radius:0; }
@@ -740,3 +740,19 @@ img{ max-width:100%; }
 .feedCopy{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .feedCopy input{width:min(100%,24rem);min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit}
 .feedCopy button[hidden]{display:none}
+
+/* The homepage archive stays in document order with native deferred image loading. */
+.homePage .feedEnd{ margin:20px 0 0; padding:24px 12px; text-align:center; border-top:1px solid var(--line); color:var(--muted); font:14px/1.5 var(--sans); }
+.homePage .feedEnd p{ margin:0 0 6px; }
+.homePage .feedEnd a{ display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-decoration:underline; text-underline-offset:3px; font-weight:650; }
+@media (min-width:861px) and (max-width:1099px){
+  /* Keep the shared tablet header inside the viewport above the scrolling feed. */
+  .headerInner{ flex-wrap:wrap; gap:8px 18px; }
+  .search{ min-width:0; }
+  .search input{ min-width:0; }
+  .nav{ flex:0 0 100%; justify-content:center; }
+  .homePage .storyList{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-top:1px solid var(--line); }
+  .homePage .storyCard{ display:flex; flex-direction:column; min-width:0; padding:16px; border-width:0 1px 1px 0; border-radius:0; }
+  .homePage .storyCard:nth-child(2n){ border-right:0; }
+  .homePage .storyThumb{ order:-1; width:100%; height:auto; aspect-ratio:16/9; }
+}
