@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import { getCollection } from "astro:content";
+import { editorialCategories, legacyCategories, categoryLabel, categoryPath, navLabel } from "../lib/categories";
+import { belongsToSection } from "../lib/posts";
+const allPosts = await getCollection("posts");
+const visibleSections = editorialCategories.filter((section) => allPosts.some((post) => belongsToSection(post, section)));
 
 const {
   title = "The National Angle",
@@ -100,11 +105,9 @@ const siteJsonLd = {
 
         <nav class="nav" aria-label="Primary">
           <a class={currentNav === "Main" ? "active" : ""} href="/">Main</a>
-          <a class={currentNav === "World" ? "active" : ""} href="/c/world/">World</a>
-          <a class={currentNav === "Politics" ? "active" : ""} href="/c/politics/">Politics</a>
-          <a class={currentNav === "Business" ? "active" : ""} href="/c/business/">Business</a>
-          <a class={currentNav === "Technology" ? "active" : ""} href="/c/technology/">Technology</a>
-          <a class={currentNav === "Culture" ? "active" : ""} href="/c/culture/">Incredible Stories</a>
+          {visibleSections.map((section) => (
+            <a class={currentNav === section ? "active" : ""} href={categoryPath(section)} aria-label={categoryLabel(section)}>{navLabel(section)}</a>
+          ))}
         </nav>
       </div>
     </header>
@@ -121,6 +124,7 @@ const siteJsonLd = {
           <a href="/privacy/">Privacy</a>
           <a href="/follow/">Follow</a>
           <a href="/rss.xml">RSS</a>
+          {legacyCategories.map((category) => <a href={categoryPath(category)}>{categoryLabel(category)}</a>)}
         </div>
       </div>
     </footer>

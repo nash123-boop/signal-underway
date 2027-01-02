@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { categoryBanner, coverFor } from "../../lib/covers";
 import { sortPostsNewest } from "../../lib/posts";
-import { categoryLabel } from "../../lib/categories";
+import { categoryLabel, categoryPath } from "../../lib/categories";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -87,7 +87,7 @@ const jsonLd = {
 >
   <article class="article publicationArticle">
     <div class="signalPills">
-      <a class="pill" href={`/c/${post.data.category.toLowerCase()}/`}>{categoryLabel(post.data.category)}</a>
+      <a class="pill" href={categoryPath(post.data.category)}>{categoryLabel(post.data.category)}</a>
       {post.data.tags.slice(0, 3).map((tag) => <span class="pill">{tag}</span>)}
     </div>
 
@@ -123,7 +123,7 @@ const jsonLd = {
     <aside class="readerPanel articleReaderPanel" aria-label="Follow The National Angle">
       <div>
         <h2>Follow The National Angle</h2>
-        <p>Get new three-minute reads in your feed reader.</p>
+        <p>Get new stories in your feed reader.</p>
       </div>
       <div class="readerPanelLinks">
         <a href="/follow/">Follow new stories</a>

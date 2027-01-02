@@ -2,15 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { coverFor } from "../lib/covers";
-import { sortPostsNewest } from "../lib/posts";
+import { belongsToSection, sortPostsNewest } from "../lib/posts";
 
-const mapTags = new Set(["geography", "borders", "mercator projection"]);
 const posts = sortPostsNewest(await getCollection("posts"))
-  .filter((post) => post.data.tags.some((tag) => mapTags.has(tag.trim().toLowerCase())));
+  .filter((post) => belongsToSection(post, "Geography"));
 ---
 
 <BaseLayout
   title="Geography: Borders, Rivers and Maps - The National Angle"
+  currentNav="Geography"
   description="Discover why some rivers belong to two countries, why borders move and how maps change what we see."
 >
   <section class="publicationPage">

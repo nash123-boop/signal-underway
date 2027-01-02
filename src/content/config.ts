@@ -1,11 +1,12 @@
 import { defineCollection, z } from "astro:content";
+import { categories } from "../lib/categories";
 
 const posts = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
     deck: z.string(),
-    category: z.enum(["World", "Politics", "Business", "Technology", "Culture"]),
+    category: z.enum(categories),
     cover: z.string().optional(),
     coverCaption: z.string().optional(),
     shareImage: z.object({
